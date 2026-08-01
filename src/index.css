@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background-primary: #FFFFFF;
+    --background-secondary: #FAFAFA;
+    --background-tertiary: #F5F5F5;
+    --surface-card: #FFFFFF;
+    --surface-modal: #FFFFFF;
+    --surface-sidebar: #FCFCFC;
+    --surface-workspace: #FFFFFF;
+    --text-primary: #0A0A0A;
+    --text-secondary: #525252;
+    --text-muted: #737373;
+    --text-disabled: #A3A3A3;
+    --border-light: #E5E5E5;
+    --border-medium: #D4D4D4;
+    --border-strong: #A3A3A3;
+  }
+
+  .dark {
+    --background-primary: #09090B;
+    --background-secondary: #111113;
+    --background-tertiary: #18181B;
+    --surface-card: #18181B;
+    --surface-modal: #1E1E20;
+    --surface-sidebar: #121214;
+    --surface-workspace: #09090B;
+    --text-primary: #FAFAFA;
+    --text-secondary: #D4D4D8;
+    --text-muted: #A1A1AA;
+    --text-disabled: #71717A;
+    --border-light: #27272A;
+    --border-medium: #3F3F46;
+    --border-strong: #52525B;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background-primary text-text-primary font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent-blue hover:bg-accent-blue/90 text-white font-medium px-4 py-2 rounded-md transition-colors duration-150;
+  }
+
+  .btn-secondary {
+    @apply bg-background-secondary hover:bg-background-tertiary text-text-primary font-medium px-4 py-2 rounded-md border border-border-light transition-colors duration-150;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-background-secondary text-text-primary font-medium px-4 py-2 rounded-md transition-colors duration-150;
+  }
+
+  .card {
+    @apply bg-surface-card border border-border-light rounded-card shadow-sm;
+  }
+
+  .input {
+    @apply bg-background-primary border border-border-light rounded-md px-3 py-2 text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent-blue/50 focus:border-accent-blue transition-all duration-150;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-medium) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border-medium);
+    border-radius: 999px;
+  }
+}
